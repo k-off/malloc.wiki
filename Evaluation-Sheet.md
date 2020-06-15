@@ -55,6 +55,7 @@ If one of the answers is negative, evaluation stops here.
 
 `Yes` `No`
 
+# Mandatory part
 ## Functionality tests
 Start by making a launch script that changes the environment variables for the test program. It should be called run.sh, and be executable.
 ```
@@ -212,8 +213,119 @@ int		main(void)
 	return (0);
 }
 ```
-Does command `./run.sh ./test3` give the following output?
+Does command `gcc -o test3 test3.c; ./run.sh ./test3` give the following output?
 ```
 Bonjours
 Bonjours
+```
+
+`Yes` `No`
+
+## Test realloc()++
+Create a test file
+```
+#include
+#include
+
+#define MB (1024 * 1024)
+
+void print(char *s)
+{
+	write(1, s, strlen(s));
+}
+
+int		main(void)
+{
+	char	*addr1;
+	char	*addr2;
+	char	*addr3;
+
+	addr1 = (char*)malloc(16*MB);
+	strcpy(addr1, "Bonjours\n");
+	print(addr1);
+	addr2 = (char*)malloc(16*MB);
+	addr3 = (char*)realloc(addr1, 128*MB);
+	addr3[127*MB] = 42;
+	print(addr3);
+	return (0);
+}
+```
+Does command `gcc -o test3 test3+.c; ./run.sh ./test3+` give the following output?
+```
+Bonjours
+Bonjours
+```
+
+`Yes` `No`
+
+## Error handling
+Create a test file
+```
+#include
+#include
+
+void	print(char *s)
+{
+	write(1, s, strlen(s));
+}
+
+int main(void)
+{
+	char	*addr;
+
+	addr = malloc(16);
+	free(NULL);
+	free((void *)addr + 5);
+	if (realloc((void *)addr + 5, 10) == NULL)
+		print("Bonjours\n");
+	return (0);
+}
+
+```
+Does command `gcc -o test4 test4.c; ./run.sh ./test4` give the following output?
+```
+Bonjours
+```
+
+`Yes` `No`
+
+## Test show_alloc_mem()
+Create a test file
+```
+#include
+
+int main()
+{
+	malloc(1024);
+	malloc(1024 * 32);
+	malloc(1024 * 1024);
+	malloc(1024 * 1024 * 16);
+	malloc(1024 * 1024 * 128);
+	show_alloc_mem();
+	return(0);
+}
+```
+Does command `gcc -o test5 test5.c -L. -lft_malloc; ./run.sh ./test5` show `TINY`, `SMALL` and `LARGE` zones?
+
+`Yes` `No`
+
+# Bonus part
+## Concurrent access
+The project manages the concurrency of threads thanks to the pthread library and mutexes.
+Sum up the applicable cases:
+- a mutex prevents several threads from entering the malloc function simultaneously
+- a mutex prevents several threads from entering the free function simultaneously
+- a mutex prevents several threads from entering the realloc function simultaneously
+- a mutex prevents several threads from entering the show_alloc_mem function simultaneously
+
+## Other bonus
+If there are other bonuses, count them here. Bonuses must be 100% functional and somewhat useful (at the discretion of the corrector).
+Examples of bonus:
+- During a free, the project "defragments" the free memory by grouping the consequent free blocks into one
+- Malloc has debug environment variables
+- A function allows a hex dump of the allocated zones
+- A function displays a history of memory allocations
+
+```
+Finish correction
 ```
