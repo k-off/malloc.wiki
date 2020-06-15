@@ -100,8 +100,11 @@ int		main(void)
 	return (0);
 }
 ```
-Program `test1` allocated 1024 times 1024 bytes, so 1MB.
-
+Compile programs
+```
+gcc -o test0 test0.c
+gcc -o test1 test1.c
+```
 Test the two programs with our library:
 ```
 ./run.sh /usr/bin/time -l ./test0
@@ -136,7 +139,8 @@ should result in something like
 0 voluntary context switches
 2 involuntary context switches
 ```
-### Make difference between `page reclaims` from `test1` and `test0`:
+Program `test1` allocated 1024 times 1024 bytes, so 1MB.
+Make difference between `page reclaims` from `test1` and `test0`:
 - less than 255 pages, the allocated memory is insufficient: 0
 - 1023 pages and more, the malloc works but consumes minimum one page for each allocation: 1
 - between 513 and 1022 pages, the malloc works but the overhead is huge: 2
@@ -175,6 +179,10 @@ int		main(void)
 	print(addr3);
 	return (0);
 }
+```
+Compile program
+```
+gcc -o test0 test3.c
 ```
 Compare the number of `page reclaims` with that of `test0` and `test1`. If there are as many `page reclaims` or more than `test1`, free does not work.
 Does free work? (fewer `pages reclaims` than test1)
