@@ -57,7 +57,7 @@ If one of the answers is negative, evaluation stops here.
 
 # Mandatory part
 ## Functionality tests
-Start by making a launch script that changes the environment variables for the test program. It should be called run.sh, and be executable.
+Start by making a launch script that changes the environment variables for the test program. It should be called `run.sh`, and be executable.
 ```
 #!/bin/sh
 export DYLD_LIBRARY_PATH=.
