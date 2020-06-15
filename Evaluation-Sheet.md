@@ -114,10 +114,13 @@ should result in something like
 ```
 0.01 real 0.00 user 0.00 sys
 708608 maximum resident set size 0 average shared memory size
-0 average unshared data size 0 average unshared stack size 214 page reclaims
+0 average unshared data size 
+0 average unshared stack size 
+214 page reclaims
 0 page faults
 0 swaps
-0 block input operations 1 block output operations
+0 block input operations 
+1 block output operations
 0 messages sent
 0 messages received
 0 signals received
@@ -139,7 +142,9 @@ should result in something like
 0 voluntary context switches
 2 involuntary context switches
 ```
-Program `test1` allocated 1024 times 1024 bytes, so 1MB.
+Program `test1` allocated 1024 times 1024 bytes, so 1MB. This test shows how efficient is memory allocation.
+In the example above program allocated 4 MB (1024 pages) in order to store 1MB of data.
+
 Make difference between `page reclaims` from `test1` and `test0`:
 - less than 255 pages, the allocated memory is insufficient: 0
 - 1023 pages and more, the malloc works but consumes minimum one page for each allocation: 1
