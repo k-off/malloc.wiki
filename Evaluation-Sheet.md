@@ -64,7 +64,7 @@ export DYLD_LIBRARY_PATH=.
 export DYLD_INSERT_LIBRARIES="libft_malloc.so"
 export DYLD_FORCE_FLAT_NAMESPACE=1 $@
 ```
-Create a program which does not make malloc, in order to have a basis of comparison.
+Create a program which does not make malloc, in order to have a basis of comparison. `test0.c`
 ```
 #include
 
@@ -81,7 +81,7 @@ int		main(void)
 	return (0);
 }
 ```
-Create a program which makes malloc.
+Create a program which makes malloc. `test1.c`
 ```
 #include
 
@@ -159,7 +159,7 @@ Check in the code whether `allocation size` for two pre-allocated zones is defin
 `Yes` `No`
 
 ## Test free()
-Create a test file
+Create a test file `test2.c`
 ```
 #include
 #include
@@ -187,7 +187,7 @@ int		main(void)
 ```
 Compile program
 ```
-gcc -o test0 test3.c
+gcc -o test0 test2.c
 ```
 Compare the number of `page reclaims` with that of `test0` and `test1`. If there are as many `page reclaims` or more than `test1`, free does not work.
 Does free work? (fewer `pages reclaims` than test1)
@@ -200,7 +200,7 @@ Does free work? (fewer `pages reclaims` than test1)
 `Yes` `No`
 
 ## Test realloc()
-Create a test file
+Create a test file `test3.c`
 ```
 #include
 #include
@@ -235,7 +235,7 @@ Bonjours
 `Yes` `No`
 
 ## Test realloc()++
-Create a test file
+Create a test file `test3+.c`
 ```
 #include
 #include
@@ -263,7 +263,7 @@ int		main(void)
 	return (0);
 }
 ```
-Does command `gcc -o test3 test3+.c; ./run.sh ./test3+` give the following output?
+Does command `gcc -o test3+ test3+.c; ./run.sh ./test3+` give the following output?
 ```
 Bonjours
 Bonjours
@@ -272,7 +272,7 @@ Bonjours
 `Yes` `No`
 
 ## Error handling
-Create a test file
+Create a test file `test4.c`
 ```
 #include
 #include
@@ -303,7 +303,7 @@ Bonjours
 `Yes` `No`
 
 ## Test show_alloc_mem()
-Create a test file
+Create a test file `test5.c`
 ```
 #include
 
