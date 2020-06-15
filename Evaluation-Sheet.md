@@ -118,7 +118,9 @@ should result in something like
 0 messages received
 0 signals received
 0 voluntary context switches
-1 involuntary context switches $>./run.sh /usr/bin/time -l ./test1 0.00 real 0.00 user 0.00 sys
+1 involuntary context switches
+
+0.00 real 0.00 user 0.00 sys
 4902912 maximum resident set size 0 average shared memory size
 0 average unshared data size
 0 average unshared stack size
@@ -132,4 +134,86 @@ should result in something like
 0 signals received
 0 voluntary context switches
 2 involuntary context switches
+```
+### Make difference between `page reclaims` from `test1` and `test0`:
+- less than 255 pages, the allocated memory is insufficient: 0
+- 1023 pages and more, the malloc works but consumes minimum one page for each allocation: 1
+- between 513 and 1022 pages, the malloc works but the overhead is huge: 2
+- between 313 and 512 pages, the malloc works but the overhead is essential: 3
+- between 273 and 312 pages, the malloc works but the overhead is considerable: 4
+- between 255 and 272 pages, the malloc works and the overhead is reasonable: 5
+
+## Pre-allocated areas
+Check in the code whether `allocation size` for two pre-allocated zones is defined and that the size of corresponding zones allows to store at least `100x allocation size` in them. Also check that the size of the zones is a multiple of `getpagesize()`.
+
+`Yes` `No`
+
+## Test free()
+Create a test file
+```
+#include
+#include
+
+#define MB (1024 * 1024)
+
+void print(char *s)
+{
+	write(1, s, strlen(s));
+}
+
+int		main(void)
+{
+	char *addr1;
+	char *addr3;
+
+	addr1 = (char*)malloc(16*MB);
+	strcpy(addr1, "Bonjours\n");
+	print(addr1);
+	addr3 = (char*)realloc(addr1, 128*MB);
+	addr3[127*MB] = 42;
+	print(addr3);
+	return (0);
+}
+```
+Compare the number of `page reclaims` with that of `test0` and `test1`. If there are as many `page reclaims` or more than `test1`, free does not work.
+Does free work? (fewer `pages reclaims` than test1)
+
+`Yes` `No`
+
+## Quality of free()
+`test2` has a maximum of 3 `page reclaims` in addition to `test0`?
+
+`Yes` `No`
+
+## Test realloc()
+Create a test file
+```
+#include
+#include
+
+#define MB (1024 * 1024)
+
+void print(char *s)
+{
+	write(1, s, strlen(s));
+}
+
+int		main(void)
+{
+	char *addr1;
+	char *addr3;
+
+	addr1 = (char*)malloc(16*MB);
+	strcpy(addr1, "Bonjours\n");
+	print(addr1);
+	addr3 = (char*)realloc(addr1, 128*MB);
+	addr3[127*MB] = 42;
+	print(addr3);
+	return (0);
+}
+```
+Does command `./run.sh ./test3` give the following output?
+```
+Bonjours
+Bonjours
 ```
