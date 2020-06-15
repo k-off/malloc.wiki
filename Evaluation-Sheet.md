@@ -81,7 +81,7 @@ int		main(void)
 	return (0);
 }
 ```
-Create a program which does not make malloc, in order to have a basis of comparison.
+Create a program which makes malloc.
 ```
 #include
 
