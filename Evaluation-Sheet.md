@@ -142,8 +142,8 @@ should result in something like
 0 voluntary context switches
 2 involuntary context switches
 ```
-Program `test1` allocated 1024 times 1024 bytes, so 1MB. This test shows how efficient is memory allocation.
-In the example above program allocated 4 MB (1024 pages) in order to store 1MB of data.
+Program `test1` asked for 1024 times 1024 bytes, so 1MB. This test shows how efficient is memory allocation.
+In the example above malloc allocated 4 MB (1024 pages) in order to store 1MB of data.
 
 Make difference between `page reclaims` from `test1` and `test0`:
 - less than 255 pages, the allocated memory is insufficient: 0
